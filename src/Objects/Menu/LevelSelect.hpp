@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 #include "UIPicture.hpp"
 #include "UIText.hpp"
@@ -73,8 +74,8 @@ struct LevelSelect : GameObject::Entity {
     // Entity Variables
     // ----------------
 
-    StateMachine<LevelSelect> state;
-    StateMachine<LevelSelect> stateDraw;
+    CStateMachine<LevelSelect> state;
+    CStateMachine<LevelSelect> stateDraw;
     int32 timer;
     int32 labelID;
     int32 soundTestID;
@@ -107,9 +108,19 @@ struct LevelSelect : GameObject::Entity {
     // Extra Entity Functions
     // ----------------------
 
+#if RETRO_MOD_LOADER_VER == 2
+    void ManagePlayerIcon();
+    static void SetLabelHighlighted(bool32 highlighted);
+#endif
+
     // -------------
     // Object States
     // -------------
+
+#if RETRO_MOD_LOADER_VER == 2
+    static inline void (*State_FadeIn)() = nullptr;
+    static inline void (*State_Init)() = nullptr;
+#endif
 
     // ------------------
     // Object Draw States
@@ -118,8 +129,11 @@ struct LevelSelect : GameObject::Entity {
     // --------------
     // Function Hooks
     // --------------
-
+#if RETRO_MOD_LOADER_VER == 2
+    bool32 State_Init_Hook(bool32 skippedState);
+#elif RETRO_MOD_LOADER_VER == 3
     DECLARE_GAME_FUNC_HOOK("LevelSelect_ManagePlayerIcon", ManagePlayerIcon_Hook, void);
+#endif
 
     // -------------------
     // Static Declarations

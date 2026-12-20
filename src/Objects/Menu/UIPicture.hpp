@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 using namespace RSDK;
 

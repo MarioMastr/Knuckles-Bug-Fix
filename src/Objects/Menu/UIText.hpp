@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 using namespace RSDK;
 
@@ -36,8 +37,8 @@ struct UIText : GameObject::Entity {
     // Entity Variables
     // ----------------
 
-    StateMachine<UIText> state;
-    StateMachine<UIText> stateDraw;
+    CStateMachine<UIText> state;
+    CStateMachine<UIText> stateDraw;
     String text;
     String tag;
     bool32 selectable;

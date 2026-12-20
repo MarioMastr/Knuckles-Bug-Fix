@@ -9,7 +9,7 @@ namespace GameLogic
 // Object Registration
 // -------------------
 
-MOD_REGISTER_OBJECT_HOOK(UIText);
+MOD_REGISTER_OBJECT(UIText);
 
 // -------------
 // Entity Events
