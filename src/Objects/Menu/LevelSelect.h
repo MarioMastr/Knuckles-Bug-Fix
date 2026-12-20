@@ -86,6 +86,18 @@ typedef struct {
 extern ObjectLevelSelect *LevelSelect;
 
 // Function Hooks
+#if RETRO_MOD_LOADER_VER == 2
+bool32 LevelSelect_State_Init_Hook(bool32 skippedState);
+extern void (*LevelSelect_State_FadeIn)(void);
+extern void (*LevelSelect_SetLabelHighlighted)(bool32 highlight);
+
+extern int32 (*HUD_CharacterIndexFromID)(int32 characterID);
+
+void LevelSelect_ManagePlayerIcon(void);
+#elif RETRO_MOD_LOADER_VER == 3
 DECLARE_PUBLIC_FUNC_HOOK(LevelSelect_ManagePlayerIcon, void);
+#endif
+
+
 
 #endif //! OBJ_LEVELSELECT_H
